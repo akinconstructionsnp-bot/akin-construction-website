@@ -9,7 +9,8 @@ import {
   services,
   teamMembers,
 } from "@/lib/site-content";
-import { ContactIcon, ServiceIcon } from "@/components/SiteIcons";
+import { ServiceIcon } from "@/components/SiteIcons";
+import ContactForm from "@/components/ContactForm";
 
 export function SiteHeader() {
   return (
@@ -310,35 +311,24 @@ export function ContactSection() {
             <br />
             {contactDetails.location}
             <br />
-            {contactDetails.phone}
+            <a href={`tel:${contactDetails.phone.replace(/[\s-]/g, "")}`}>
+              {contactDetails.phone}
+            </a>
             <br />
-            {contactDetails.email}
+            <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
           </address>
         </div>
         <div className="contact-panel">
-          <h3>Get In Touch</h3>
-          <div className="contact-line">
-            <ContactIcon name="website" />
-            <span>Website</span>
-            <a href={`https://${contactDetails.website}`} target="_blank" rel="noopener noreferrer">
-              {contactDetails.website}
-            </a>
-          </div>
-          <div className="contact-line">
-            <ContactIcon name="location" />
-            <span>Headquarters</span>
-            {contactDetails.location}
-          </div>
-          <div className="contact-line">
-            <ContactIcon name="email" />
-            <span>Email Address</span>
-            <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
-          </div>
-          <div className="contact-line">
-            <ContactIcon name="phone" />
-            <span>Phone</span>
-            <a href="tel:+9779863666817">{contactDetails.phone}</a>
-          </div>
+          <h3>Send an Enquiry</h3>
+          <ContactForm />
+          <a
+            className="contact-whatsapp-link"
+            href={`https://wa.me/${contactDetails.phone.replace(/\D/g, "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Message us directly on WhatsApp
+          </a>
         </div>
       </div>
     </section>
