@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   advantages,
   contactDetails,
   experienceCountries,
+  faqs,
   projects,
   projectSteps,
   qualityStandards,
@@ -12,41 +14,13 @@ import {
 import { ServiceIcon } from "@/components/SiteIcons";
 import ContactForm from "@/components/ContactForm";
 
-export function SiteHeader() {
-  return (
-    <header className="site-header" id="site-header">
-      <div className="nav-wrap">
-        <a href="#home" className="nav-logo">
-          <Image
-            src="/images/brand/noBgLogo.png"
-            alt="AKIN Construction & Engineering Consultants Pvt. Ltd."
-            width={500}
-            height={500}
-            className="nav-logo-image"
-          />
-        </a>
-        <nav className="nav-links" aria-label="Main navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#process">Process</a>
-          <a href="#projects">Portfolio</a>
-          <a href="#team">Team</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a className="nav-cta" href="#contact">
-          Get In Touch
-        </a>
-      </div>
-    </header>
-  );
-}
-
 export function HeroSection() {
   return (
     <section className="hero" id="home">
       <div className="hero-inner reveal">
-        <div className="eyebrow">Born in Birgunj · Built for the World</div>
+        <div className="eyebrow">
+          Construction &amp; Engineering in Birgunj, Nepal
+        </div>
         <h1>
           Engineering
           <br />
@@ -54,15 +28,88 @@ export function HeroSection() {
         </h1>
         <p>Construction · Design · Consultancy</p>
         <div className="hero-actions">
-          <a className="btn-gold" href="#services">
+          <Link className="btn-gold" href="/services">
             Explore Services
-          </a>
-          <a className="btn-outline" href="#projects">
+          </Link>
+          <Link className="btn-outline" href="/projects">
             View Portfolio
-          </a>
+          </Link>
         </div>
       </div>
       <div className="scroll-mark">Scroll to explore&nbsp; ↓</div>
+    </section>
+  );
+}
+
+export function HomeOverviewSection() {
+  const pages = [
+    {
+      href: "/about",
+      title: "About Akin",
+      description:
+        "Learn about our Birgunj-based construction and engineering consultancy.",
+    },
+    {
+      href: "/services",
+      title: "Our Services",
+      description:
+        "Explore construction, engineering, architecture, interiors, renovation, and demolition.",
+    },
+    {
+      href: "/process",
+      title: "Project Process",
+      description:
+        "See the stages we use to take a project from consultation to handover.",
+    },
+    {
+      href: "/projects",
+      title: "Portfolio",
+      description:
+        "Browse the project categories represented in our portfolio.",
+    },
+    {
+      href: "/team",
+      title: "Leadership Team",
+      description: "Meet Akin's co-founders and leadership team.",
+    },
+    {
+      href: "/contact",
+      title: "Contact Akin",
+      description:
+        "Send a project enquiry by preparing a message for WhatsApp or email.",
+    },
+  ] as const;
+
+  return (
+    <section className="section home-overview">
+      <div className="container">
+        <div className="section-kicker">
+          Construction Company in Birgunj, Serving Nepal
+        </div>
+        <h2>Affordable and Premium Construction Options</h2>
+        <p>
+          Akin Construction and Engineering Consultants Pvt. Ltd. is based in
+          Birgunj, Madhesh Province, and accepts projects throughout Nepal,
+          including Pokhara. Services include residential, commercial, and
+          resort construction, engineering consultancy, in-house architectural
+          design, interior solutions, renovation, and controlled demolition.
+          Akin discusses affordable options and premium specifications based
+          on project scope.
+        </p>
+        <div className="home-page-links">
+          {pages.map((page) => (
+            <Link
+              className="home-page-link"
+              href={page.href}
+              key={page.href}
+            >
+              <h3>{page.title}</h3>
+              <p>{page.description}</p>
+              <span aria-hidden="true">Explore&nbsp; →</span>
+            </Link>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -91,13 +138,14 @@ export function AboutSection() {
           </p>
           <p>
             Founded by engineers Er. Raj Singh Yadav and Er. Harish Deuba, Akin
-            delivers construction, engineering consultancy, architectural
-            coordination, interior execution, renovation, project management,
-            and controlled demolition.
+            provides construction, engineering consultancy, architectural
+            coordination through in-house architects, interior execution,
+            renovation, project management, and controlled demolition.
           </p>
           <p>
-            Our professionals bring experience across Nepal, India, the UAE,
-            Saudi Arabia, and China.
+            Based in Birgunj, Akin accepts projects across Nepal, including
+            Pokhara. Our professionals bring experience from Nepal, India, the
+            UAE, Saudi Arabia, and China.
           </p>
           <div className="stats">
             <div className="stat">
@@ -105,7 +153,7 @@ export function AboutSection() {
               <span>Year Founded</span>
             </div>
             <div className="stat">
-              <strong>6</strong>
+              <strong>7</strong>
               <span>Service Areas</span>
             </div>
             <div className="stat">
@@ -130,8 +178,11 @@ export function ServicesSection() {
           &amp; Design Services
         </h2>
         <p>
-          From initial concept through final handover, one integrated team
-          manages every discipline with precision and accountability.
+          Akin is a private construction company based in Birgunj, providing
+          residential, commercial, institutional, and resort construction
+          across Nepal, including Pokhara. We discuss cost-conscious options
+          and premium specifications according to each project's scope, site,
+          and material choices.
         </p>
         <div className="service-grid">
           {services.map((service, index) => (
@@ -145,6 +196,40 @@ export function ServicesSection() {
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeRenovationIdeasSection() {
+  const ideas = [
+    "Start with a structural inspection before planning cosmetic changes.",
+    "Review room layouts, circulation, and storage for the way the household uses the home.",
+    "Prioritize kitchen, bathroom, plumbing, and electrical updates in the early plan.",
+    "Consider natural light, ventilation, and durable, maintainable finishes.",
+    "Set priorities and phase work to keep the renovation aligned with the project budget.",
+  ] as const;
+
+  return (
+    <section className="section renovation-ideas">
+      <div className="container">
+        <div className="section-kicker">Home Renovation</div>
+        <h2>Full-House Renovation Ideas</h2>
+        <p>
+          A successful full-house renovation starts with the building&apos;s
+          condition and the people who use it. These ideas can help organize an
+          early conversation with a renovation company in Birgunj or elsewhere
+          in Nepal.
+        </p>
+        <ul className="renovation-ideas-list">
+          {ideas.map((idea) => (
+            <li key={idea}>{idea}</li>
+          ))}
+        </ul>
+        <p>
+          Akin provides home renovation services in Birgunj and across Nepal.
+          Final recommendations depend on a site assessment and project scope.
+        </p>
       </div>
     </section>
   );
@@ -269,8 +354,9 @@ export function TeamSection() {
         <div className="section-kicker">The People Behind the Work</div>
         <h2>Our Leadership Team</h2>
         <p>
-          A multidisciplinary team of engineers and strategists focused on
-          precision, integrity, and lasting value.
+          In-house architects work with Akin&apos;s engineering and project
+          professionals to coordinate design and delivery for projects across
+          Nepal.
         </p>
         <div className="team-grid">
           {teamMembers.map((member) => (
@@ -288,6 +374,25 @@ export function TeamSection() {
                 <p>{member.description}</p>
               </div>
             </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FaqSection() {
+  return (
+    <section className="section faq-section reveal" id="faq">
+      <div className="container">
+        <div className="section-kicker">Clear Answers</div>
+        <h2>Frequently Asked Questions</h2>
+        <div className="faq-list">
+          {faqs.map((faq) => (
+            <details className="faq-item" key={faq.question}>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
           ))}
         </div>
       </div>

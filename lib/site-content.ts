@@ -1,3 +1,5 @@
+export const siteUrl = "https://akinconstructions.com";
+
 export const introStages = [
   {
     at: 0,
@@ -36,37 +38,43 @@ export const services = [
     title: "Construction",
     icon: "building",
     description:
-      "Full-spectrum construction for residential, commercial, and institutional projects, delivered on time and to specification.",
+      "Construction services for residential, commercial, institutional, and resort projects throughout Nepal, including Pokhara.",
   },
   {
     title: "Engineering Consultancy",
     icon: "engineering",
     description:
-      "Structural design, cost control, and technical reporting grounded in international engineering standards.",
+      "Structural design, cost control, and technical reporting grounded in engineering standards and coordinated with project requirements.",
   },
   {
     title: "Architectural Design",
     icon: "architecture",
     description:
-      "Creative, functional solutions from concept through permit-ready drawings and 3D visualization.",
+      "Akin's in-house architects develop functional concepts, permit-ready drawings, and 3D visualizations for projects in Nepal.",
   },
   {
     title: "Interior Design & Execution",
     icon: "interior",
     description:
-      "Thoughtfully designed interiors for residences, offices, commercial spaces, education, and hospitality.",
+      "Interior design solutions and execution for homes, offices, commercial spaces, education, and hospitality.",
   },
   {
     title: "Renovation",
     icon: "renovation",
     description:
-      "Renovation solutions for existing structures, from facade upgrades to complete interior overhauls.",
+      "Home and building renovation in Birgunj and across Nepal, from facade upgrades to full-house interior overhauls.",
   },
   {
     title: "Controlled Demolition",
     icon: "demolition",
     description:
-      "Precision demolition for complex structural works, with rigorous safety protocols and site security.",
+      "Controlled demolition services in Nepal for complex structural work, with safety planning and site security.",
+  },
+  {
+    title: "Resort Construction",
+    icon: "building",
+    description:
+      "Resort construction planning and delivery support for projects across Nepal, including Pokhara.",
   },
 ] as const;
 
@@ -100,6 +108,86 @@ export const projectSteps = [
     title: "Handover",
     description:
       "Complete a final walkthrough, hand over documentation, and provide post-completion support.",
+  },
+] as const;
+
+export const faqs = [
+  {
+    question: "What services does Akin Construction provide?",
+    answer:
+      "Akin provides residential, commercial, institutional, and resort construction; engineering consultancy; architectural design by in-house architects; interior design and execution; renovation; and controlled demolition.",
+  },
+  {
+    question: "Where is Akin Construction based?",
+    answer:
+      "Akin Construction and Engineering Consultants Pvt. Ltd. is based in Birgunj, Madhesh Province, Nepal, and accepts projects throughout Nepal, including Pokhara.",
+  },
+  {
+    question: "Does Akin take construction projects in Pokhara?",
+    answer:
+      "Yes. Akin accepts construction and engineering projects across Nepal, including Pokhara. Project scope and site requirements are reviewed during consultation.",
+  },
+  {
+    question: "Does Akin provide resort construction in Nepal and Pokhara?",
+    answer:
+      "Yes. Akin provides resort construction services across Nepal, including Pokhara. Contact the team to discuss the site, scope, and project requirements.",
+  },
+  {
+    question: "Does Akin have in-house architects?",
+    answer:
+      "Yes. Akin has in-house architects for architectural design, concepts, permit-ready drawings, and 3D visualization.",
+  },
+  {
+    question:
+      "How do I choose the best construction company in Nepal, Birgunj, or Pokhara?",
+    answer:
+      "Compare relevant project experience, written scope and estimates, safety practices, design coordination, and communication. Akin is a private construction company based in Birgunj and accepts projects throughout Nepal, including Pokhara; we do not claim an independent best-company ranking.",
+  },
+  {
+    question: "How do I find the best architect or engineer in Nepal or Birgunj?",
+    answer:
+      "Look for relevant qualifications, experience with a similar building type, clear design coordination, and a defined scope of work. Akin provides architectural design through in-house architects and engineering consultancy from its Birgunj base for projects across Nepal.",
+  },
+  {
+    question: "What interior design solutions are available in Nepal?",
+    answer:
+      "Akin provides interior design and execution for homes, offices, commercial spaces, education, and hospitality. The best solution depends on the space, how it is used, and the project budget.",
+  },
+  {
+    question:
+      "Can Akin help with affordable construction in Nepal and premium projects?",
+    answer:
+      "Akin discusses affordable construction options and premium specifications for projects in Nepal. The project budget depends on site conditions, design, scope, and material choices; request a project-specific estimate.",
+  },
+  {
+    question: "What are some full-house renovation ideas?",
+    answer:
+      "Start with a structural assessment, then consider improving the layout, kitchen and bathroom functionality, lighting and ventilation, storage, and durable finishes. Akin provides home renovation services in Birgunj and across Nepal.",
+  },
+  {
+    question: "Does Akin work as a renovation company in Birgunj and Nepal?",
+    answer:
+      "Yes. Akin takes on renovation projects in Birgunj and across Nepal, including facade upgrades and full-house interior overhauls.",
+  },
+  {
+    question: "Does Akin work as a demolition company in Birgunj and Nepal?",
+    answer:
+      "Akin provides controlled demolition services in Birgunj and across Nepal, with safety planning and site security for structural work.",
+  },
+  {
+    question: "How can I enquire about a project?",
+    answer:
+      "Use the enquiry form in the Get In Touch section and choose WhatsApp or email. It prepares a message with your project details for you to send.",
+  },
+  {
+    question: "What are the stages of Akin's project delivery process?",
+    answer:
+      "Akin's process includes consultation, design, planning, construction, quality check, and handover.",
+  },
+  {
+    question: "Which countries do Akin's professionals have experience in?",
+    answer:
+      "Akin's professionals bring experience from Nepal, India, the UAE, Saudi Arabia, and China.",
   },
 ] as const;
 

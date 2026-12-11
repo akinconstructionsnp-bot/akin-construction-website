@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { contactDetails } from "@/lib/site-content";
+import { contactDetails, services } from "@/lib/site-content";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -60,11 +60,9 @@ export default function ContactForm() {
         <option value="" disabled>
           Select a service
         </option>
-        <option>Construction</option>
-        <option>Engineering consultancy</option>
-        <option>Architectural design</option>
-        <option>Interior design</option>
-        <option>Renovation</option>
+        {services.map((serviceOption) => (
+          <option key={serviceOption.title}>{serviceOption.title}</option>
+        ))}
         <option>Other</option>
       </select>
 

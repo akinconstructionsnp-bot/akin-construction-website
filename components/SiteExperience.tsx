@@ -6,16 +6,26 @@ import { introStages } from "@/lib/site-content";
 
 interface SiteExperienceProps {
   children: ReactNode;
+  showIntro?: boolean;
 }
 
-export default function SiteExperience({ children }: SiteExperienceProps) {
+export default function SiteExperience({
+  children,
+  showIntro = true,
+}: SiteExperienceProps) {
   const [progress, setProgress] = useState(0);
   const [stageIndex, setStageIndex] = useState(0);
-  const [siteReady, setSiteReady] = useState(false);
-  const [introVisible, setIntroVisible] = useState(true);
+  const [siteReady, setSiteReady] = useState(!showIntro);
+  const [introVisible, setIntroVisible] = useState(showIntro);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
+
+    if (!showIntro) {
+      setSiteReady(true);
+      setIntroVisible(false);
+      return;
+    }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setSiteReady(true);
@@ -68,7 +78,7 @@ export default function SiteExperience({ children }: SiteExperienceProps) {
       }
       document.body.style.overflow = previousOverflow;
     };
-  }, []);
+  }, [showIntro]);
 
   return (
     <div className={`site-experience${siteReady ? " site-ready" : ""}`}>
